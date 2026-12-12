@@ -9,10 +9,10 @@ on:
   schedule:
     - cron: '17 3 * * 1'
 
-# 0.2.x 每个大版本取一个最新非 alpha 版本；prepare 按 package.json 的 engines.dsh 过滤，
-# 只在下界覆盖到的版本上做装载验证。判定口径与 DSH 一致：includePrerelease。
+# 0.2.x、0.3.x 每个大版本取一个最新非 alpha 版本；prepare 按 package.json 的 engines.dsh 过滤，
+# 只在范围覆盖到的版本上做装载验证。判定口径与 DSH 一致：includePrerelease。
 env:
-  DSH_VERSIONS: 0.2.0-rc.2 0.2.1-rc.5 0.2.2-rc.5
+  DSH_VERSIONS: 0.2.0-rc.2 0.2.1-rc.5 0.2.2-rc.5 0.3.0-rc.1
 
 jobs:
   prepare:
@@ -33,7 +33,7 @@ jobs:
           echo "engines.dsh: $range"
           versions=$(npx -y semver@7 -p -r "$range" $DSH_VERSIONS | sort -V | tr '\n' ' ')
           if [ -z "$versions" ]; then
-            echo "engines.dsh 不覆盖任何被测 0.2.x 版本：$DSH_VERSIONS" >&2
+            echo "engines.dsh 不覆盖任何被测版本：$DSH_VERSIONS" >&2
             exit 1
           fi
           echo "versions: $versions"
