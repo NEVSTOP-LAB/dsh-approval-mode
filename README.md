@@ -1,5 +1,5 @@
 > [!NOTE]
-> 兼容 DSH 0.2.x（`engines.dsh` 见 `package.json`）；实测 `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5`（Linux CI 逐版本装载验证）。
+> 兼容 DSH 0.2.x 与 0.3.x（`engines.dsh` 见 `package.json`）；实测 `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5`、`0.3.0-rc.1`（Linux CI 逐版本装载验证）。
 
 # DSH-Approval-Mode
 
