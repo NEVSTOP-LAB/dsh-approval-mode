@@ -1,5 +1,5 @@
 > [!NOTE]
-> Compatible with DSH 0.2.x (`engines.dsh` in `package.json`); verified on `0.2.0-rc.2`, `0.2.1-rc.5` and `0.2.2-rc.5` (per-version load checks on Linux CI).
+> Compatible with DSH 0.2.x, 0.3.x and 0.4.x (`engines.dsh` in `package.json`); verified on `0.2.0-rc.2`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.3.0-rc.5` and `0.4.0-rc.1` (per-version load checks on Linux CI).
 
 # DSH-Approval-Mode
 

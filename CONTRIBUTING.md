@@ -171,7 +171,7 @@ README 只复述结论，判定依据是本表。
 
 | 声明 | 范围 | 依据 |
 | --- | --- | --- |
-| `engines.dsh` | `>=0.1.1-rc.2 <0.3.0-0` | 宿主版本范围：下界是最旧支持的宿主，上界挡掉 0.3 及其预发布；dsh-market 的专用宿主版本声明通道（顶层 `engines.dsh` 优先于 `dsh.engines.dsh`） |
+| `engines.dsh` | `>=0.1.1-rc.2` | 宿主版本范围：只留下界，新 DSH 版本加入兼容性矩阵实测；dsh-market 的专用宿主版本声明通道（顶层 `engines.dsh` 优先于 `dsh.engines.dsh`） |
 | `@deepseek-ai/cordis` | `>=4.0.1 <5.0.0-0` | `ctx.on(…, true)` prepend、`ctx.inject`、`ctx.effect` |
 | `@deepseek-ai/schemastery` | `>=3.18.1 <4.0.0-0` | `Config` schema（`object` / `union` / `dict` / `.volatile()`），遗留一代（DSH <= 0.1.6）的 namespace schema 也用它 |
 | `react` | `^18.2.0` | client bundle（宿主 seed 模块提供） |
@@ -187,12 +187,12 @@ README 只复述结论，判定依据是本表。
 settings 服务，且两代契约都兼容——<=0.1.6 的 `register/get/update` 与 0.1.7+（含 0.2.0）的
 `describe/update`（配置表单）。
 
-### 3.2 上界为什么挡在 0.3.0
+### 3.2 上界策略与换版本校验
 
-`engines.dsh` 与各 peer 都写成「下界 + 下一个大版本的上界」（如 `<0.3.0-0`、`<4.0.0-0`），
-上界末尾的 `-0` 让下一大版本的预发布也一并被排除：插件只使用**公开服务**——`settings`、
-`webServer`、`approval/request` 水瀑布、slot 座位——不依赖内部符号，因此同一条大版本线内
-不必逐版本收紧；换大版本线则视为需要重新校验的契约变化。
+`engines.dsh` 只写下界，需要上界时放到再下一个主版本，避免卡住下一个大版本及其预发布；
+peer 范围可按共享包的兼容线写上界（如 Cordis 的 `<5.0.0-0`），末尾 `-0` 让下一大版本的
+预发布也一并被排除。插件只使用**公开服务**——`settings`、`webServer`、`approval/request`
+水瀑布、slot 座位——但换主版本线仍按 §4 逐 API 对照，并用兼容性矩阵实测。
 
 但 2026-09 的 DSH 0.1.7 说明「公开」不等于「契约不变」：settings 服务被整体换成
 「插件 `Config` + profile patch 配置表单」，`register`/`get` 消失，旧代码在 `apply` 第一行
