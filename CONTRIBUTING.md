@@ -366,7 +366,8 @@ npm run pack        # → dist/dsh-approval-mode-<version>.tgz
 
 - **CI**（`.github/workflows/ci.yml`）：push/PR 到 main 时跑 `npm run check` 与 `npm run pack`。
 - **兼容性**（`.github/workflows/dsh-compat.yml`）：矩阵按 `engines.dsh` 过滤被测 DSH 版本，
-  在 Linux runner 上逐版本装进隔离 profile，校验组合层与入口 import，并跑 `npm run check`。
+  每个版本调用 `NEVSTOP-LAB/dsh-compat-action@v1`，在隔离 profile 中校验组合层与入口 import；
+  `npm run check`、`npm test` 由独立的 `checks` job 执行一次。
 - **Release**（`.github/workflows/release.yml`）：推送 `v*` tag 时触发，**先校验
   `package.json` 的 version 与 tag 一致**（不一致直接失败），然后 check、pack、
   用 `scripts/release-notes.mjs` 组装正文、创建 GitHub Release 并附上 `dist/*.tgz`。
