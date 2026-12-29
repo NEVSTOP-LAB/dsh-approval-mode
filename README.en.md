@@ -3,6 +3,8 @@
 
 # DSH-Approval-Mode
 
+[![DSH compatibility](https://github.com/NEVSTOP-LAB/dsh-approval-mode/actions/workflows/dsh-compat.yml/badge.svg)](https://github.com/NEVSTOP-LAB/dsh-approval-mode/actions/workflows/dsh-compat.yml)
+
 An approval mode plugin for DSH. Adds an "approval mode" button next to the permission selector (Read Only / Workspace Write / Full Access) in the DSH window. Keep the permission at **Workspace Write** and pick "Bypass, escalations excepted" — tool calls are auto-approved, while file operations stay sandboxed to the workspace, safer and more convenient than Full Access.
 
 > [!IMPORTANT]

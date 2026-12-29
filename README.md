@@ -3,6 +3,8 @@
 
 # DSH-Approval-Mode
 
+[![DSH compatibility](https://github.com/NEVSTOP-LAB/dsh-approval-mode/actions/workflows/dsh-compat.yml/badge.svg)](https://github.com/NEVSTOP-LAB/dsh-approval-mode/actions/workflows/dsh-compat.yml)
+
 DSH 审批模式插件。在 DSH 窗口的权限下拉框（Read Only / Workspace Write / Full Access）旁边加一个「审批模式」按钮，权限可以保持 **Workspace Write**，审批模式选「绕过审批（提权除外）」——工具调用自动放行，但文件操作仍被沙箱限制在工作区内，比切到 Full Access 更安全、更方便。
 
 > [!IMPORTANT]
