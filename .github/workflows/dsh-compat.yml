@@ -12,7 +12,7 @@ on:
 # 每个大版本取一个最新非 alpha 版本；prepare 按 package.json 的 engines.dsh 过滤，
 # 只在范围覆盖到的版本上做装载验证。判定口径与 DSH 一致：includePrerelease。
 env:
-  DSH_VERSIONS: 0.2.0-rc.2 0.2.1-rc.5 0.2.2-rc.5 0.3.0-rc.5 0.4.0-rc.1
+  DSH_VERSIONS: 0.2.2-rc.5 0.3.0-rc.5 0.4.0-rc.1
 
 jobs:
   prepare:
