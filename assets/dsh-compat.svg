@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="289" height="20" viewBox="0 0 289 20" role="img" aria-label="DSH compatible: 0.2.2-rc.5 | 0.3.0-rc.5 | 0.4.0-rc.1">
+  <title>DSH compatible: 0.2.2-rc.5 | 0.3.0-rc.5 | 0.4.0-rc.1</title>
+  <clipPath id="badge-clip"><rect width="289" height="20" rx="2" fill="#fff"/></clipPath>
+  <linearGradient id="badge-gloss" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <g clip-path="url(#badge-clip)">
+    <rect width="96" height="20" fill="#555"/>
+    <rect x="96" width="193" height="20" fill="#2ea44f"/>
+    <rect width="289" height="20" fill="url(#badge-gloss)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="48.0" y="15" fill="#010101" fill-opacity=".3">DSH compatible</text>
+    <text x="48.0" y="14">DSH compatible</text>
+    <text x="192.5" y="15" fill="#010101" fill-opacity=".3">0.2.2-rc.5 | 0.3.0-rc.5 | 0.4.0-rc.1</text>
+    <text x="192.5" y="14">0.2.2-rc.5 | 0.3.0-rc.5 | 0.4.0-rc.1</text>
+  </g>
+</svg>
